@@ -7,7 +7,7 @@ import json
 app = Flask(__name__)
 
 # Version will be updated during the lab
-VERSION = "v1.1.0"
+VERSION = "v2.1.0"
 ENVIRONMENT = "ENVIRONMENT_PLACEHOLDER"
 
 # Initialize DynamoDB resource
@@ -27,6 +27,15 @@ HTML_TEMPLATE = '''
             margin-top: 50px;
             background-color: #f0f0f0;
         }
+        .v2-feature {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #ff5722;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
         .container {
             background-color: white;
             border-radius: 10px;
@@ -110,6 +119,7 @@ HTML_TEMPLATE = '''
         <div class="environment {{ environment.lower() }}">
             Environment: {{ environment }}
         </div>
+        <div class="v2-feature">New in V2: DynamoDB Integration!</div>
         
         <form method="post">
             <h3>Add User Data</h3>
@@ -168,12 +178,14 @@ def index():
         message = request.form.get('message')
         
         # Save to DynamoDB
+        import datetime
         table.put_item(
             Item={
                 'user_id': user_id,
                 'name': name,
                 'email': email,
                 'message': message
+                'timestamp': datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             }
         )
         
